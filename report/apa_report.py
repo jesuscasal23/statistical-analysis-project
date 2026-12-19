@@ -35,8 +35,9 @@ def P(text: str, style: str = "body") -> None:
         blocks.append((style, text))
 
 
-def figure(path: str, number: int, text: str, width: float = 5.6) -> None:
-    blocks.append(("figure", dict(path=FIG_DIR / path, number=number, title=text, width=width)))
+def figure(path: str, number: int, text: str, width: float = 5.6, section: str = "5") -> None:
+    blocks.append(("figure", dict(path=FIG_DIR / path, number=number, title=text, width=width,
+                                  note=f"Produced in analysis.ipynb, Section {section}.")))
 
 
 def table(number: int, title: str, rows: list, note: str) -> None:
@@ -49,7 +50,6 @@ def page_break() -> None:
 
 exec(Path(__file__).with_name("report_content.py").read_text())
 
-NOTE_FIG = "Produced in analysis.ipynb, Section 5."
 
 
 def runs(markup: str):
@@ -162,7 +162,7 @@ def build_docx(path: Path) -> None:
             pic = doc.add_paragraph(); pic.paragraph_format.keep_with_next = True
             pic.paragraph_format.line_spacing = 1.0
             pic.add_run().add_picture(str(data["path"]), width=Inches(data["width"]))
-            para(f"<i>Note.</i> {NOTE_FIG}", indent=False)
+            para(f"<i>Note.</i> {data['note']}", indent=False)
         elif kind == "table":
             para(f"<b>Table {data['number']}</b>", indent=False, keep=True)
             para(f"<i>{data['title']}</i>", indent=False, keep=True)
@@ -247,7 +247,7 @@ def build_pdf(path: Path) -> None:
             img.drawWidth, img.drawHeight = data["width"] * inch, data["width"] * inch * ratio
             story.append(KeepTogether([mk(f"<b>Figure {data['number']}</b>", plain),
                                        mk(f"<i>{data['title']}</i>", plain), img,
-                                       mk(f"<i>Note.</i> {NOTE_FIG}", plain)]))
+                                       mk(f"<i>Note.</i> {data['note']}", plain)]))
         elif kind == "table":
             tbl = Table(data["rows"], colWidths=[w * inch for w in (1.9, 0.75, 0.75, 0.85, 0.7, 0.6, 0.8)])
             tbl.setStyle(TableStyle([

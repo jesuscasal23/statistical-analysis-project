@@ -1,138 +1,174 @@
 """Report text for module_summary (shared by the Word and PDF renderers)."""
 
+C = lambda name: f"<font face='Courier'>{name}</font>"  # variable names in monospace
+
 # ---------- Overview ----------
 P("Overview", "h1")
-P("This report analyses whether hotel bookings are cancelled more often at a city hotel than at a resort hotel. "
-  "Cancellations are expensive for hotels because rooms held for guests who never arrive often cannot be resold, so "
-  "knowing which bookings are most at risk is a basic input for pricing and overbooking decisions. The analysis uses "
-  "the <i>Hotel Booking Demand</i> dataset (Antonio et al., 2019), downloaded as a CSV file from the TidyTuesday "
-  "project: https://github.com/rfordatascience/tidytuesday/tree/master/data/2020/2020-02-11. It continues Project 1, "
-  "which studied hotel <i>searches</i>, by looking at what happens after a booking is made.")
+P("This report looks at a simple question: are hotel bookings cancelled more often at a city hotel than at a resort "
+  "hotel? Cancellations matter to hotels, because a room held for a guest who never arrives may end up standing "
+  "empty. The analysis uses the <i>Hotel Booking Demand</i> dataset (Antonio et al., 2019), downloaded as a CSV file "
+  "from the TidyTuesday project: https://github.com/rfordatascience/tidytuesday/tree/master/data/2020/2020-02-11. "
+  "It follows on from Project 1, which looked at hotel <i>searches</i>, and this time looks at what happens after a "
+  "booking has been made.")
 
 # ---------- Dataset Description ----------
 P("Dataset Description", "h1")
-P("The dataset contains real bookings from two hotels in Portugal, a resort hotel in the Algarve and a city hotel in "
-  "Lisbon, for guests due to arrive between 1 July 2015 and 31 August 2017. It was extracted from the hotels' "
-  "property management systems, and all data that could identify the hotels or their guests was removed before "
-  "publication (Antonio et al., 2019). The CSV file has 119,390 rows (one per booking) and 32 columns: the 31 original "
-  "variables plus a <font face='Courier'>hotel</font> column that labels each row as City Hotel (79,330 bookings) or "
-  "Resort Hotel (40,060 bookings). The two key variables are <font face='Courier'>hotel</font> (the grouping "
-  "variable) and <font face='Courier'>is_canceled</font> (1 if the booking was cancelled, 0 if not). Supporting "
-  "variables include <font face='Courier'>lead_time</font> (days between booking and arrival), "
-  "<font face='Courier'>adr</font> (average daily rate, the price per night), "
-  "<font face='Courier'>arrival_date_month</font> and <font face='Courier'>deposit_type</font>.")
+P("The dataset holds real bookings from two hotels in Portugal: a resort hotel in the Algarve and a city hotel in "
+  "Lisbon. The bookings are for guests due to arrive between 1 July 2015 and 31 August 2017, and they were taken "
+  "from the hotels' booking systems with everything that could identify the hotels or their guests removed "
+  f"(Antonio et al., 2019). The CSV file has 119,390 rows, one per booking, and 32 columns. These are the 31 original "
+  f"variables plus a {C('hotel')} column, which marks each booking as City Hotel (79,330 bookings) or Resort Hotel "
+  f"(40,060 bookings). The two key variables are {C('hotel')}, the grouping variable, and {C('is_canceled')}, which "
+  f"is 1 if the booking was cancelled and 0 if not. Other variables used along the way are {C('lead_time')} (the "
+  f"days between booking and arrival), {C('adr')} (the average daily rate, or price per night), "
+  f"{C('arrival_date_month')} and {C('deposit_type')}.")
 
 # ---------- Methods ----------
 P("Methods", "h1")
-P("Initial data screening.", "h2")
-P("Before describing the data or testing anything, the notebook screened it for missing values, duplicate rows and "
-  "impossible values, and recorded each decision in writing. This follows the <i>initial data analysis</i> (IDA) "
-  "framework of Lusa et al. (2024), who argue that data properties should be checked in a structured, documented "
-  "step that comes before, and stays separate from, the analysis of the research question, because undocumented "
-  "decisions made along the way weaken reproducibility. Following that framework, the screening section did not look at the "
-  "relationship between hotel and cancellation. Missing values in <font face='Courier'>agent</font> and "
-  "<font face='Courier'>company</font> were treated as <i>not applicable</i> rather than lost data, because the "
-  "dataset authors define them that way (Antonio et al., 2019). No rows were removed. Instead, two data quirks found "
-  "in screening were carried forward as planned sensitivity checks.")
-P("Descriptive statistics.", "h2")
-P("Summary statistics (<font face='Courier'>df.describe</font>), category counts and skewness values were computed "
-  "for the main variables, overall and per hotel. Lusa et al. (2024) list univariate descriptions that look for "
-  "unexpected values and sparse categories as a core part of IDA, and that guided this step. Because lead time, "
-  "price and length of stay turned out to be strongly right-skewed, medians were reported alongside means as the "
-  "typical value.")
-P("Visual models.", "h2")
-P("Four figures were made, each for a different part of the question. A bar chart with 95% confidence intervals "
-  "shows the two cancellation rates being compared. Histograms show how lead time is distributed for cancelled and "
-  "kept bookings. A line chart by arrival month checks whether the hotel difference holds across the year. A "
-  "boxplot compares prices, because boxplots summarise skewed data with medians and quartiles instead of being "
-  "pulled by extreme values.")
-P("Hypothesis test.", "h2")
-P("Both variables in the question are categorical, so the data forms a 2 × 2 contingency table of hotel by "
-  "cancellation status. The chi-square test of independence is designed for exactly this case: it compares the "
-  "observed counts with the counts expected if the two variables were independent (SciPy Developers, n.d.). The "
-  "hypotheses were H<sub>0</sub>: cancellation status is independent of hotel type, and H<sub>1</sub>: cancellation "
-  "status depends on hotel type, tested two-sided at α = 0.05. The test assumes that each booking is counted once, "
-  "that observations are independent, and that every expected cell count is at least 5 (SciPy Developers, n.d.). "
-  "The smallest expected count was 14,839, so the last assumption is easily met. SciPy applies Yates' continuity "
-  "correction to 2 × 2 tables by default (SciPy Developers, n.d.), and that default was kept.")
-P("With a sample this large, a significance test will flag almost any difference, however small, so a p-value on "
-  "its own says little about how much a difference matters, and effect sizes should be reported with it (Sullivan "
-  "&amp; Feinn, 2012). The notebook therefore also reports the difference in cancellation rates with a 95% "
-  "confidence interval, the relative risk, the odds ratio and Cramér's V. It also re-runs the test (a) without exact "
-  "duplicate rows and (b) on <i>No Deposit</i> bookings only, the two sensitivity checks planned during screening.")
+P("Initial data screening", "h2")
+P("Before describing the data or testing anything, I checked it for problems: missing values, duplicate rows and "
+  "values that cannot be right. Each decision was written down in the notebook. This follows the <i>initial data "
+  "analysis</i> (IDA) framework of Lusa et al. (2024). They argue that the properties of the data should be checked "
+  "in a structured, documented step. That step should come before the research question is analysed, and stay "
+  "separate from it, because decisions made on the fly make an analysis harder to reproduce.")
+P("Following that idea, the screening did not look at whether cancellation depends on the hotel. Missing values in "
+  f"{C('agent')} and {C('company')} were treated as <i>not applicable</i> rather than lost, because that is how the "
+  "dataset authors define them (Antonio et al., 2019). No rows were removed. Instead, two quirks found during "
+  "screening were turned into planned sensitivity checks for the hypothesis test.")
+P("Descriptive statistics", "h2")
+P(f"I computed summary statistics ({C('df.describe')}), category counts and skewness values for the main variables, "
+  "both overall and for each hotel. Lusa et al. (2024) list univariate descriptions as a core part of IDA. These "
+  "look at one variable at a time and watch for unexpected values and very small categories. Lead time, price and "
+  "length of stay all turned out to be strongly right-skewed. For that reason I report medians next to means as "
+  "the typical value. Two figures support this step: one with the category shares and one with the distributions "
+  "of lead time and price.")
+P("Visual models", "h2")
+P("Four figures address the question itself, and each one looks at a different part of it. A bar chart with 95% "
+  "confidence intervals shows the two cancellation rates being compared. Histograms show how lead time is spread "
+  "out for cancelled and for kept bookings. A line chart by arrival month checks whether the hotel difference holds "
+  "all year round. Finally, a boxplot compares prices. A boxplot suits skewed data because it shows medians and "
+  "quartiles, which extreme values do not pull around.")
+P("Hypothesis test", "h2")
+P("Both variables in the question are categorical, so together they form a 2 × 2 table of counts: hotel by "
+  "cancellation status. The chi-square test of independence is made for exactly this case. It compares the counts "
+  "we observed with the counts we would expect if the two variables were unrelated (SciPy Developers, n.d.).")
+P("The null hypothesis, H<sub>0</sub>, was that cancellation status is independent of hotel type. The alternative, "
+  "H<sub>1</sub>, was that cancellation status depends on hotel type. The test was two-sided, at α = .05. It rests on "
+  "three assumptions: each booking is counted once, the bookings are independent of each other, and every expected "
+  "cell count is at least 5 (SciPy Developers, n.d.). The smallest expected count was 14,839, so the last assumption "
+  "is easily met. For 2 × 2 tables, SciPy applies Yates' continuity correction by default (SciPy Developers, n.d.). "
+  "I kept that default.")
+P("There is one catch with a sample this large. A significance test will flag almost any difference, however small. "
+  "So a p-value on its own says little about how much a difference matters, and effect sizes should be reported "
+  "alongside it (Sullivan &amp; Feinn, 2012). The notebook therefore also reports the difference in cancellation "
+  "rates with a 95% confidence interval, the relative risk, the odds ratio and Cramér's <i>V</i>. It also re-runs "
+  "the test twice: once without exact duplicate rows, and once on <i>No Deposit</i> bookings only. These are the two "
+  "sensitivity checks planned during screening. Three more figures explain the test visually.")
 
 # ---------- Results ----------
 P("Results", "h1")
-P("<b>Descriptive statistics.</b> Overall, 37.0% of bookings were cancelled. Lead time has a median of 69 days and a "
-  "mean of 104 days, and its long right tail reaches 737 days (skewness 1.35). The median price per night is 94.6, "
-  "and the distribution has one extreme value of 5,400 (skewness 10.5). The city hotel has higher median prices "
-  "(99.9 vs. 75.0) and longer median lead times (74 vs. 57 days). Screening found that 26.8% of rows are exact "
-  "duplicates of another row, and that 99.4% of <i>Non Refund</i> bookings were cancelled, compared with 28.4% of "
-  "<i>No Deposit</i> bookings. Non Refund bookings make up 16.2% of city-hotel bookings but only 4.3% at the "
+P("Descriptive statistics", "h2")
+P("Overall, 37.0% of bookings were cancelled, so cancelling is common rather than rare. Figure 1 shows how the "
+  "bookings are spread across the main categories. Two thirds are for the city hotel, three in four are "
+  "<i>Transient</i> (individual) bookings, and almost nine in ten needed no deposit. Some categories are very "
+  "small. Online travel agents bring in 47% of all bookings, while segments such as <i>Aviation</i> barely appear.")
+figure("fig1_category_shares.png", 1, "Share of Bookings in Each Category", 5.8, "4")
+P("Figure 2 shows the shape of the two main numeric variables. Lead time has a median of 69 days, but a mean of 104 "
+  "days. The mean is higher because a few bookings are made very far ahead, up to 737 days (skewness 1.35). Price "
+  "per night has a median of 94.6. It also has one extreme value of 5,400 (skewness 10.5). In both panels the mean "
+  "sits to the right of the median, which is what a long right tail does.")
+figure("fig2_numeric_distributions.png", 2, "Distributions of Lead Time and Price per Night", 6.0, "4")
+P("The two hotels also differ in ways that matter later. The city hotel is more expensive (median 99.9 vs. 75.0) "
+  "and its guests book further ahead (median 74 vs. 57 days). Screening found two surprises. First, 26.8% of rows "
+  "are exact copies of another row. Second, 99.4% of <i>Non Refund</i> bookings were cancelled, compared with 28.4% "
+  "of <i>No Deposit</i> bookings. Non Refund bookings make up 16.2% of city-hotel bookings, but only 4.3% at the "
   "resort.")
-P("<b>Visual models.</b> Figure 1 shows the central result: 41.7% of city-hotel bookings were cancelled compared with "
-  "27.8% at the resort, and the 95% confidence intervals are narrow and far apart. Figure 2 (in the notebook) shows that "
-  "at both hotels, cancelled bookings were made much further ahead (median lead time 115 and 109 days) than kept "
-  "bookings (50 and 38 days). Figure 3 shows the city hotel's cancellation rate above the resort's in all 12 arrival "
-  "months, while the resort's rate rises in summer and falls in winter. Figure 4 (in the notebook) shows that price "
-  "is not a consistent driver: at the city hotel, cancelled and kept bookings have nearly identical median prices, "
-  "while at the resort cancelled bookings were somewhat more expensive (median 84 vs. 72). Of the four, Figure 1 "
-  "answers the question most directly, and Figure 3 supports it best, because it shows the gap is not seasonal.")
-figure("fig1_cancellation_rate_by_hotel.png", 1, "Share of Bookings Cancelled, by Hotel (95% Confidence Intervals)", 4.2)
-figure("fig3_cancellation_rate_by_month.png", 3, "Share of Bookings Cancelled, by Arrival Month and Hotel", 5.2)
 
-P("<b>Hypothesis test.</b> The chi-square test rejected the null hypothesis: χ²(1, N = 119,390) = 2,224.92, "
-  "p &lt; .001. The p-value is too small to display; it is effectively zero. The city hotel's cancellation rate was "
-  "14.0 percentage points higher (95% CI [13.4, 14.5]), a relative risk of 1.50 and an odds ratio of 1.86 "
-  "(95% CI [1.82, 1.91]). Cramér's V was 0.137, so the association is clearly real but weak to moderate in size.")
+P("Visual models", "h2")
+P("Figure 3 shows the central result. At the city hotel, 41.7% of bookings were cancelled. At the resort it was "
+  "27.8%. The 95% confidence intervals are narrow and far apart.")
+figure("fig3_cancellation_rate_by_hotel.png", 3, "Share of Bookings Cancelled, by Hotel (95% Confidence Intervals)", 4.2)
+P("Figure 4 shows that at both hotels, cancelled bookings were made much further ahead. Their median lead time was "
+  "115 days at the city hotel and 109 days at the resort. For kept bookings it was 50 and 38 days.")
+figure("fig4_lead_time_by_status.png", 4, "Lead Time Distribution of Cancelled and Kept Bookings, by Hotel", 6.0)
+P("Figure 5 shows the city hotel's cancellation rate above the resort's in all 12 arrival months. The resort's rate "
+  "goes up in summer and down in winter, but it never catches up.")
+figure("fig5_cancellation_rate_by_month.png", 5, "Share of Bookings Cancelled, by Arrival Month and Hotel", 5.6)
+P("Figure 6 shows that price does not explain much. At the city hotel, cancelled and kept bookings have almost the "
+  "same median price. At the resort, cancelled bookings were somewhat more expensive (median 84 vs. 72).")
+figure("fig6_adr_by_hotel_status.png", 6, "Price per Night by Hotel and Booking Status", 4.8)
+P("Of these four figures, Figure 3 answers the question most directly. Figure 5 supports it best, because it shows "
+  "that the gap is not a seasonal effect. Figures 4 and 6 add context: lead time is much more clearly linked to "
+  "cancelling than price is.")
 
+P("Hypothesis test", "h2")
+P("Figure 7 shows what the chi-square test compares. If the hotel made no difference, we would expect about 29,385 "
+  "cancellations at the city hotel. We observed 33,102, which is about 3,700 more. The resort had about 3,700 fewer "
+  "than expected. The test statistic is built from these gaps.")
+figure("fig7_observed_vs_expected.png", 7, "Observed and Expected Bookings in Each Cell of the 2 × 2 Table", 5.4, "6")
+P("The chi-square test rejected the null hypothesis: χ²(1, <i>N</i> = 119,390) = 2,224.92, <i>p</i> &lt; .001. The "
+  "p-value is too small for the computer to display, so it is effectively zero. Figure 8 shows why. If H<sub>0</sub> "
+  "were true, a chi-square value above 3.84 would happen only 5% of the time. Our value is about 580 times larger. "
+  "Written as a <i>z</i>-test on the familiar bell curve, the observed difference sits 47 standard errors away from "
+  "zero, far beyond the cut-off of 1.96.")
+figure("fig8_null_distributions.png", 8, "The Observed Test Statistics Compared With Their Distributions Under H<sub>0</sub>", 6.2, "6")
+P("The size of the effect is a separate question. The city hotel's cancellation rate was 14.0 percentage points "
+  "higher (95% CI [13.4, 14.5]). That is a relative risk of 1.50 and an odds ratio of 1.86 (95% CI [1.82, 1.91]). "
+  "Cramér's <i>V</i> was 0.137. So the link is clearly real, but weak to moderate in size.")
 table(1, "Chi-Square Test of Hotel by Cancellation Status, Main Test and Sensitivity Checks", [
     ["Subset", "N", "City rate", "Resort rate", "χ²", "p", "Cramér's V"],
     ["All bookings (main test)", "119,390", "41.7%", "27.8%", "2,224.9", "< .001", "0.137"],
     ["Exact duplicates removed", "87,396", "30.0%", "23.5%", "447.7", "< .001", "0.072"],
     ["No Deposit bookings only", "104,641", "30.5%", "24.7%", "391.5", "< .001", "0.061"],
 ], "From analysis.ipynb, Section 6. All tests have 1 degree of freedom.")
-P("Table 1 shows that the conclusion holds in both sensitivity checks: the city hotel's rate is still higher and "
-  "p stays far below .05. However, the size of the effect shrinks by about half when duplicates are removed "
-  "(V = 0.072), and by a similar amount when only bookings without a deposit are compared (V = 0.061).")
+P("Table 1 and Figure 9 show the two sensitivity checks. In both, the city hotel's rate is still higher, and "
+  "<i>p</i> stays far below .05. But the gap shrinks. It falls from 14.0 percentage points to 6.6 when duplicates "
+  "are removed, and to 5.7 when only bookings without a deposit are compared. Cramér's <i>V</i> roughly halves too, "
+  "to 0.072 and 0.061.")
+figure("fig9_sensitivity_effect_sizes.png", 9, "Difference in Cancellation Rate (City Minus Resort) in the Main Test and Sensitivity Checks", 5.4, "6")
 
 # ---------- Non-technical ----------
 P("Interpretation for a Non-Technical Audience", "h1")
-P("Out of every ten bookings at the Lisbon city hotel, about four were cancelled. At the Algarve resort hotel it was "
-  "closer to three. The statistical test asks whether a gap this large could easily appear by chance if the two "
-  "hotels actually had the same cancellation rate. With almost 120,000 bookings, the answer is clearly no: the gap is "
-  "real, and it shows up in every month of the year, not just in one busy season.")
-P("Two cautions matter for anyone acting on this. First, \"real\" does not mean \"large\". When obviously repeated "
-  "booking records and a special type of non-refundable booking are set aside, the gap becomes smaller: about 30% "
-  "versus 24% instead of 42% versus 28%. Second, this analysis shows that the hotels differ. It does not show "
-  "<i>why</i>. City-hotel guests tend to book further ahead, and bookings made far ahead are cancelled much more "
-  "often at both hotels, so the type of guest may matter more than the hotel itself. For a hotel manager, the "
-  "practical lesson is that the city hotel should expect more cancellations, and that bookings made many months in "
-  "advance are the ones to watch most closely.")
+P("Out of every ten bookings at the Lisbon city hotel, about four were cancelled. At the Algarve resort hotel, it was "
+  "closer to three. The statistical test asks a simple question. Could a gap this big appear just by chance, if both "
+  "hotels really had the same cancellation rate? With almost 120,000 bookings, the answer is clearly no. The gap is "
+  "real. It also shows up in every month of the year, not just in one busy season.")
+P("There are two things to keep in mind before acting on this. First, \"real\" does not mean \"large\". Some booking "
+  "records appear several times, and one special type of non-refundable booking behaves very oddly. When these are "
+  "set aside, the gap gets smaller: about 30% against 24%, instead of 42% against 28%.")
+P("Second, this analysis shows <i>that</i> the hotels differ. It does not show <i>why</i>. City-hotel guests tend to "
+  "book further ahead, and bookings made far ahead are cancelled much more often at both hotels. So the type of "
+  "guest may matter more than the hotel itself. For a hotel manager, the practical lesson is this: expect more "
+  "cancellations at the city hotel, and keep a close eye on bookings made many months in advance.")
 
 # ---------- Limitations ----------
 P("Limitations and Potential Bias", "h1")
-P("<b>Limited and specific sample.</b> The data comes from only two hotels in one country over about two years, so "
-  "\"city hotel\" and \"resort hotel\" here mean these two particular properties. The dataset authors describe the "
-  "data as specific to these hotels (Antonio et al., 2019). The results cannot be generalised to city and resort "
-  "hotels in general, and the two years are pooled, so changes over time are hidden.")
-P("<b>Duplicate rows and independence.</b> Because all identifying fields were removed for privacy (Antonio et al., "
-  "2019), the data has no booking ID, and 26.8% of rows are exact copies of another row. Some are probably separate "
-  "rooms in one group booking, which would usually be cancelled together. The chi-square test assumes independent "
-  "observations (SciPy Developers, n.d.), so group bookings make the main test overstate how much evidence there is, "
-  "and they inflate the effect size, as the sensitivity check shows.")
-P("<b>Confounding and interpretation bias.</b> The two hotels differ in more than location. The city hotel has many "
-  "more Non Refund bookings, which were almost always cancelled, and longer lead times, which go with more "
-  "cancellations. A simple two-group test cannot separate these factors, so reading the result as \"city hotels "
-  "cause cancellations\" would be a confounding error. A further risk is interpretation bias from the sample size "
-  "itself: with N = 119,390 the p-value is almost guaranteed to be tiny, so focusing on it would make a modest "
-  "difference look more important than it is (Sullivan &amp; Feinn, 2012). Reporting effect sizes and sensitivity "
-  "checks was meant to limit this. Finally, the meaning of some fields is uncertain. The 99.4% cancellation rate "
-  "for Non Refund bookings suggests this label does not mean what its name says, and the currency of the price "
-  "variable is not stated.")
-P("<b>Next steps.</b> A logistic regression with hotel, lead time, deposit type and market segment as predictors "
-  "would estimate the hotel effect while holding the other factors constant, and analysing each year separately "
-  "would show whether the gap is stable over time.")
+P("Limited and specific sample", "h2")
+P("The data comes from only two hotels, in one country, over about two years. So \"city hotel\" and \"resort hotel\" "
+  "here mean these two particular hotels. The dataset authors describe the data as specific to these hotels "
+  "(Antonio et al., 2019). The results cannot be generalised to city and resort hotels in general. Also, the two "
+  "years are pooled together, so any change over time is hidden.")
+P("Duplicate rows and independence", "h2")
+P("Everything that could identify a booking was removed for privacy (Antonio et al., 2019). As a result, the data "
+  "has no booking ID, and 26.8% of rows are exact copies of another row. Some of these are probably separate rooms "
+  "in one group booking. Rooms in a group booking are usually cancelled together. The chi-square test assumes that "
+  "observations are independent (SciPy Developers, n.d.). Group bookings break that assumption. They make the main "
+  "test look like stronger evidence than it really is, and they inflate the effect size, as the sensitivity check "
+  "shows.")
+P("Confounding and interpretation bias", "h2")
+P("The two hotels differ in more than their location. The city hotel has many more Non Refund bookings, which were "
+  "almost always cancelled. Its guests also book further ahead, and early bookings get cancelled more often. A "
+  "simple two-group test cannot separate these factors. Reading the result as \"city hotels cause cancellations\" "
+  "would therefore be a confounding error.")
+P("The sample size itself is another source of bias in how results are read. With <i>N</i> = 119,390, the p-value "
+  "is almost guaranteed to be tiny. Focusing on it would make a modest difference look more important than it is "
+  "(Sullivan &amp; Feinn, 2012). Reporting effect sizes and sensitivity checks was meant to guard against this. "
+  "Finally, the meaning of some fields is uncertain. A 99.4% cancellation rate for Non Refund bookings suggests "
+  "that this label does not mean what its name says. The currency of the price variable is not stated either.")
+P("Next steps", "h2")
+P("A logistic regression could estimate the hotel effect while holding the other factors constant. Its predictors "
+  "would be hotel, lead time, deposit type and market segment. Analysing each year separately would also show "
+  "whether the gap stays stable over time.")
 
 # ---------- References ----------
 page_break()
