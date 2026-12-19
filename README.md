@@ -7,9 +7,9 @@ Project 2 of the AI Mastery Capstone (Data and Statistical Reasoning). The proje
 ## Files
 
 - `analysis.ipynb`: the full analysis
-- `module_summary.pdf`: written report with citations, in APA 7 student-paper layout
+- `module_summary.pdf`: written report with citations, in the course APA 7 template
 - `module_summary.docx`: Word version of the same report
-- `report/`: report text (`report_content.py`) and the script that builds the PDF and Word files (`.venv/bin/python report/apa_report.py .`)
+- `report/`: report text (`report_content.py`), the course APA 7 template, and the script that fills the template and exports the PDF with Pages on macOS (`.venv/bin/python report/apa_report.py .`)
 - `hotel_bookings.csv`: the original dataset
 - `figures/`: figures saved by the notebook
 - `requirements.txt`: exact package versions (`pip freeze`)

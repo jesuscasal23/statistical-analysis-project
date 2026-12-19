@@ -36,8 +36,8 @@ P("Following that idea, the screening did not look at whether cancellation depen
   "dataset authors define them (Antonio et al., 2019). No rows were removed. Instead, two quirks found during "
   "screening were turned into planned sensitivity checks for the hypothesis test.")
 P("Descriptive statistics", "h2")
-P(f"I computed summary statistics ({C('df.describe')}), category counts and skewness values for the main variables, "
-  "both overall and for each hotel. Lusa et al. (2024) list univariate descriptions as a core part of IDA. These "
+P(f"I computed summary statistics ({C('df.describe')}), category counts and skewness values for the main variables. "
+  "I also compared the medians of the key variables between the two hotels. Lusa et al. (2024) list univariate descriptions as a core part of IDA. These "
   "look at one variable at a time and watch for unexpected values and very small categories. Lead time, price and "
   "length of stay all turned out to be strongly right-skewed. For that reason I report medians next to means as "
   "the typical value. Two figures support this step: one with the category shares and one with the distributions "
@@ -165,6 +165,15 @@ P("The sample size itself is another source of bias in how results are read. Wit
   "(Sullivan &amp; Feinn, 2012). Reporting effect sizes and sensitivity checks was meant to guard against this. "
   "Finally, the meaning of some fields is uncertain. A 99.4% cancellation rate for Non Refund bookings suggests "
   "that this label does not mean what its name says. The currency of the price variable is not stated either.")
+P("What worked and what did not", "h2")
+P("Doing the screening first worked well. It found the duplicate rows and the odd Non Refund pattern before I ran "
+  "the test. So the two sensitivity checks were planned in advance, not added after I had seen the result. Reporting "
+  "effect sizes next to the p-value also worked. Figure 9 gives a much more honest picture of the hotel gap than "
+  "the p-value alone.")
+P("Some things did not work as well. The chi-square test answers only one question: is there a difference? It "
+  "cannot say why the difference exists. With this sample size, the p-value was also no help in judging how "
+  "important the difference is. Finally, the data alone could not settle what the duplicates and the Non Refund "
+  "label really mean, because there are no booking IDs to trace them back. These questions stay open.")
 P("Next steps", "h2")
 P("A logistic regression could estimate the hotel effect while holding the other factors constant. Its predictors "
   "would be hotel, lead time, deposit type and market segment. Analysing each year separately would also show "
