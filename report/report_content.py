@@ -68,16 +68,16 @@ P("There is one catch with a sample this large. A significance test will flag al
 # ---------- Results ----------
 P("Results", "h1")
 P("Descriptive statistics", "h2")
+figure("fig1_category_shares.png", 1, "Share of Bookings in Each Category", 5.8, "4")
 P("Overall, 37.0% of bookings were cancelled, so cancelling is common rather than rare. Figure 1 shows how the "
   "bookings are spread across the main categories. Two thirds are for the city hotel, three in four are "
   "<i>Transient</i> (individual) bookings, and almost nine in ten needed no deposit. Some categories are very "
   "small. Online travel agents bring in 47% of all bookings, while segments such as <i>Aviation</i> barely appear.")
-figure("fig1_category_shares.png", 1, "Share of Bookings in Each Category", 5.8, "4")
+figure("fig2_numeric_distributions.png", 2, "Distributions of Lead Time and Price per Night", 6.0, "4")
 P("Figure 2 shows the shape of the two main numeric variables. Lead time has a median of 69 days, but a mean of 104 "
   "days. The mean is higher because a few bookings are made very far ahead, up to 737 days (skewness 1.35). Price "
   "per night has a median of 94.6. It also has one extreme value of 5,400 (skewness 10.5). In both panels the mean "
   "sits to the right of the median, which is what a long right tail does.")
-figure("fig2_numeric_distributions.png", 2, "Distributions of Lead Time and Price per Night", 6.0, "4")
 P("The two hotels also differ in ways that matter later. The city hotel is more expensive (median 99.9 vs. 75.0) "
   "and its guests book further ahead (median 74 vs. 57 days). Screening found two surprises. First, 26.8% of rows "
   "are exact copies of another row. Second, 99.4% of <i>Non Refund</i> bookings were cancelled, compared with 28.4% "
@@ -85,33 +85,33 @@ P("The two hotels also differ in ways that matter later. The city hotel is more 
   "resort.")
 
 P("Visual models", "h2")
+figure("fig3_cancellation_rate_by_hotel.png", 3, "Share of Bookings Cancelled, by Hotel (95% Confidence Intervals)", 4.2)
 P("Figure 3 shows the central result. At the city hotel, 41.7% of bookings were cancelled. At the resort it was "
   "27.8%. The 95% confidence intervals are narrow and far apart.")
-figure("fig3_cancellation_rate_by_hotel.png", 3, "Share of Bookings Cancelled, by Hotel (95% Confidence Intervals)", 4.2)
+figure("fig4_lead_time_by_status.png", 4, "Lead Time Distribution of Cancelled and Kept Bookings, by Hotel", 6.0)
 P("Figure 4 shows that at both hotels, cancelled bookings were made much further ahead. Their median lead time was "
   "115 days at the city hotel and 109 days at the resort. For kept bookings it was 50 and 38 days.")
-figure("fig4_lead_time_by_status.png", 4, "Lead Time Distribution of Cancelled and Kept Bookings, by Hotel", 6.0)
+figure("fig5_cancellation_rate_by_month.png", 5, "Share of Bookings Cancelled, by Arrival Month and Hotel", 5.6)
 P("Figure 5 shows the city hotel's cancellation rate above the resort's in all 12 arrival months. The resort's rate "
   "goes up in summer and down in winter, but it never catches up.")
-figure("fig5_cancellation_rate_by_month.png", 5, "Share of Bookings Cancelled, by Arrival Month and Hotel", 5.6)
+figure("fig6_adr_by_hotel_status.png", 6, "Price per Night by Hotel and Booking Status", 4.8)
 P("Figure 6 shows that price does not explain much. At the city hotel, cancelled and kept bookings have almost the "
   "same median price. At the resort, cancelled bookings were somewhat more expensive (median 84 vs. 72).")
-figure("fig6_adr_by_hotel_status.png", 6, "Price per Night by Hotel and Booking Status", 4.8)
 P("Of these four figures, Figure 3 answers the question most directly. Figure 5 supports it best, because it shows "
   "that the gap is not a seasonal effect. Figures 4 and 6 add context: lead time is much more clearly linked to "
   "cancelling than price is.")
 
 P("Hypothesis test", "h2")
+figure("fig7_observed_vs_expected.png", 7, "Observed and Expected Bookings in Each Cell of the 2 × 2 Table", 5.4, "6")
 P("Figure 7 shows what the chi-square test compares. If the hotel made no difference, we would expect about 29,385 "
   "cancellations at the city hotel. We observed 33,102, which is about 3,700 more. The resort had about 3,700 fewer "
   "than expected. The test statistic is built from these gaps.")
-figure("fig7_observed_vs_expected.png", 7, "Observed and Expected Bookings in Each Cell of the 2 × 2 Table", 5.4, "6")
+figure("fig8_null_distributions.png", 8, "The Observed Test Statistics Compared With Their Distributions Under H<sub>0</sub>", 6.2, "6")
 P("The chi-square test rejected the null hypothesis: χ²(1, <i>N</i> = 119,390) = 2,224.92, <i>p</i> &lt; .001. The "
   "p-value is too small for the computer to display, so it is effectively zero. Figure 8 shows why. If H<sub>0</sub> "
   "were true, a chi-square value above 3.84 would happen only 5% of the time. Our value is about 579 times as large. "
   "Written as a <i>z</i>-test on the familiar bell curve, the observed difference sits 47 standard errors away from "
   "zero, far beyond the cut-off of 1.96.")
-figure("fig8_null_distributions.png", 8, "The Observed Test Statistics Compared With Their Distributions Under H<sub>0</sub>", 6.2, "6")
 P("The size of the effect is a separate question. The city hotel's cancellation rate was 14.0 percentage points "
   "higher (95% CI [13.4, 14.5]). That is a relative risk of 1.50 and an odds ratio of 1.86 (95% CI [1.82, 1.91]). "
   "Cramér's <i>V</i> was 0.137. So the link is clearly real, but small.")
@@ -121,11 +121,11 @@ table(1, "Chi-Square Test of Hotel by Cancellation Status, Main Test and Sensiti
     ["Exact duplicates removed", "87,396", "30.0%", "23.5%", "447.7", "< .001", "0.072"],
     ["No Deposit bookings only", "104,641", "30.5%", "24.7%", "391.5", "< .001", "0.061"],
 ], "From analysis.ipynb, Section 6. All tests have 1 degree of freedom.")
+figure("fig9_sensitivity_effect_sizes.png", 9, "Difference in Cancellation Rate (City Minus Resort) in the Main Test and Sensitivity Checks", 5.4, "6")
 P("Table 1 and Figure 9 show the two sensitivity checks. In both, the city hotel's rate is still higher, and "
   "<i>p</i> stays far below .05. But the gap shrinks. It falls from 14.0 percentage points to 6.6 when duplicates "
   "are removed, and to 5.7 when only bookings without a deposit are compared. Cramér's <i>V</i> roughly halves too, "
   "to 0.072 and 0.061.")
-figure("fig9_sensitivity_effect_sizes.png", 9, "Difference in Cancellation Rate (City Minus Resort) in the Main Test and Sensitivity Checks", 5.4, "6")
 
 # ---------- Non-technical ----------
 P("Interpretation for a Non-Technical Audience", "h1")
