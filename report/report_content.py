@@ -76,7 +76,7 @@ P("There is one catch with a sample this large. A significance test will flag al
 # ---------- Results ----------
 P("Results", "h1")
 P("Descriptive statistics", "h2")
-figure("fig1_category_shares.png", 1, "Share of Bookings in Each Category", 5.8, "4")
+figure("fig1_category_shares.png", 1, "Share of Bookings in Each Category", 5.0, "4")
 P("Overall, 37.0% of bookings were cancelled, so cancelling is common rather than rare. Figure 1 shows how the "
   "bookings are spread across the main categories. Two thirds are for the city hotel, three in four are "
   "<i>Transient</i> (individual) bookings, and almost nine in ten needed no deposit. Some categories are very "
