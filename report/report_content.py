@@ -7,7 +7,7 @@ P("Overview", "h1")
 P("This report looks at a simple question: are hotel bookings cancelled more often at a city hotel than at a resort "
   "hotel? Cancellations matter to hotels, because a room held for a guest who never arrives may end up standing "
   "empty. The analysis uses the <i>Hotel Booking Demand</i> dataset (Antonio et al., 2019), downloaded as a CSV file "
-  "from the TidyTuesday project: https://github.com/rfordatascience/tidytuesday/tree/master/data/2020/2020-02-11. "
+  "from Kaggle: https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand. "
   "It follows on from Project 1, which looked at hotel <i>searches</i>, and this time looks at what happens after a "
   "booking has been made.")
 
