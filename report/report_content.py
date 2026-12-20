@@ -43,11 +43,14 @@ P(f"I computed summary statistics ({C('df.describe')}), category counts and skew
   "the typical value. Two figures support this step: one with the category shares and one with the distributions "
   "of lead time and price.")
 P("Visual models", "h2")
-P("Four figures address the question itself, and each one looks at a different part of it. A bar chart with 95% "
-  "confidence intervals shows the two cancellation rates being compared. Histograms show how lead time is spread "
-  "out for cancelled and for kept bookings. A line chart by arrival month checks whether the hotel difference holds "
-  "all year round. Finally, a boxplot compares prices. A boxplot suits skewed data because it shows medians and "
-  "quartiles, which extreme values do not pull around.")
+P("Four figures address the main question, and each one answers a smaller question of its own. First, are "
+  "bookings really cancelled more often at the city hotel? A bar chart with 95% confidence intervals shows the two "
+  "cancellation rates side by side (Figure 3). Second, are cancelled bookings made further ahead than kept ones? "
+  "Histograms show how lead time is spread out in both groups (Figure 4). Third, is the difference between the "
+  "hotels the same across the whole year, or does it only appear in some seasons? A line chart by arrival month "
+  "answers this (Figure 5). Fourth, does price explain who cancels? A boxplot compares the prices of cancelled and "
+  "kept bookings (Figure 6). A boxplot suits skewed data because it shows medians and quartiles, which extreme "
+  "values do not pull around.")
 P("Hypothesis test", "h2")
 P("Both variables in the question are categorical, so together they form a 2 × 2 table of counts: hotel by "
   "cancellation status. The chi-square test of independence is made for exactly this case. It compares the counts "
@@ -103,9 +106,11 @@ P("Figure 6 shows that price does not explain much. At the city hotel, cancelled
   "same median price: 99.75 for cancelled and 99.9 for kept bookings. At the resort, cancelled bookings were somewhat "
   "more expensive (median 84 vs. 72). The single price of 5,400 is left out of this plot only, so that the boxes stay "
   "readable.")
-P("Of these four figures, Figure 3 answers the question most directly. Figure 5 supports it best, because it shows "
-  "that the gap is not a seasonal effect. Figures 4 and 6 add context: lead time is much more clearly linked to "
-  "cancelling than price is.")
+P("So the four questions have clear answers. First, bookings are cancelled clearly more often at the city hotel "
+  "(Figure 3). Second, at both hotels, cancelled bookings were made much further ahead than kept ones (Figure 4). "
+  "Third, the difference is not a seasonal effect, because the city hotel's rate is higher in all 12 months "
+  "(Figure 5). Fourth, price explains little (Figure 6), so lead time is much more clearly linked to cancelling than "
+  "price is. Figure 3 answers the main question most directly, and Figure 5 supports it best.")
 
 P("Hypothesis test", "h2")
 figure("fig7_observed_vs_expected.png", 7, "Observed and Expected Bookings in Each Cell of the 2 × 2 Table", 5.4, "6")
