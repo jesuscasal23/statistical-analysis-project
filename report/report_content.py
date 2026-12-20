@@ -31,10 +31,15 @@ P("Before describing the data or testing anything, I checked it for problems: mi
   "analysis</i> (IDA) framework of Lusa et al. (2024). They argue that the properties of the data should be checked "
   "in a structured, documented step. That step should come before the research question is analysed, and stay "
   "separate from it, because decisions made on the fly make an analysis harder to reproduce.")
-P("Following that idea, the screening did not look at whether cancellation depends on the hotel. Missing values in "
-  f"{C('agent')} and {C('company')} were treated as <i>not applicable</i> rather than lost, because that is how the "
-  "dataset authors define them (Antonio et al., 2019). No rows were removed. Instead, two quirks found during "
-  "screening were turned into planned sensitivity checks for the hypothesis test.")
+P("The screening was done before looking at whether cancellation depends on the hotel, and it found three "
+  "oddities in the data. The first is by design. The columns " + C('agent') + " and " + C('company') + ", which "
+  "record the travel agency or company that made a booking, are often empty (14% and 94% of rows). This does not "
+  "mean information was lost: an empty value means the booking was not made through an agent or a company (Antonio "
+  "et al., 2019). So nothing had to be fixed. The other two oddities have no known cause. The second is that 26.8% "
+  "of rows are exact copies of another row. The third is that 99.4% of <i>Non Refund</i> bookings were cancelled, "
+  "which is odd for bookings that cannot be refunded. Instead of guessing and deleting rows, I kept all rows and "
+  "planned two extra checks: the hypothesis test is run again without the duplicates, and again on <i>No "
+  "Deposit</i> bookings only (see Hypothesis Test).")
 P("Descriptive statistics", "h2")
 P(f"I computed summary statistics ({C('df.describe')}), category counts and skewness values for the main variables. "
   "I also compared the medians of the key variables between the two hotels. Lusa et al. (2024) list univariate descriptions as a core part of IDA. These "
