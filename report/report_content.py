@@ -55,7 +55,7 @@ P("Both variables in the question are categorical, so together they form a 2 × 
 P("The null hypothesis, H<sub>0</sub>, was that cancellation status is independent of hotel type. The alternative, "
   "H<sub>1</sub>, was that cancellation status depends on hotel type. The test was two-sided, at α = .05. It rests on "
   "three assumptions: each booking is counted once, the bookings are independent of each other, and every expected "
-  "cell count is at least 5 (SciPy Developers, n.d.). The smallest expected count was 14,839, so the last assumption "
+  "cell count is at least 5 (McHugh, 2013). The smallest expected count was 14,839, so the last assumption "
   "is easily met. For 2 × 2 tables, SciPy applies Yates' continuity correction by default (SciPy Developers, n.d.). "
   "I kept that default.")
 P("There is one catch with a sample this large. A significance test will flag almost any difference, however small. "
@@ -108,13 +108,13 @@ P("Figure 7 shows what the chi-square test compares. If the hotel made no differ
 figure("fig7_observed_vs_expected.png", 7, "Observed and Expected Bookings in Each Cell of the 2 × 2 Table", 5.4, "6")
 P("The chi-square test rejected the null hypothesis: χ²(1, <i>N</i> = 119,390) = 2,224.92, <i>p</i> &lt; .001. The "
   "p-value is too small for the computer to display, so it is effectively zero. Figure 8 shows why. If H<sub>0</sub> "
-  "were true, a chi-square value above 3.84 would happen only 5% of the time. Our value is about 580 times larger. "
+  "were true, a chi-square value above 3.84 would happen only 5% of the time. Our value is about 579 times as large. "
   "Written as a <i>z</i>-test on the familiar bell curve, the observed difference sits 47 standard errors away from "
   "zero, far beyond the cut-off of 1.96.")
 figure("fig8_null_distributions.png", 8, "The Observed Test Statistics Compared With Their Distributions Under H<sub>0</sub>", 6.2, "6")
 P("The size of the effect is a separate question. The city hotel's cancellation rate was 14.0 percentage points "
   "higher (95% CI [13.4, 14.5]). That is a relative risk of 1.50 and an odds ratio of 1.86 (95% CI [1.82, 1.91]). "
-  "Cramér's <i>V</i> was 0.137. So the link is clearly real, but weak to moderate in size.")
+  "Cramér's <i>V</i> was 0.137. So the link is clearly real, but small.")
 table(1, "Chi-Square Test of Hotel by Cancellation Status, Main Test and Sensitivity Checks", [
     ["Subset", "N", "City rate", "Resort rate", "χ²", "p", "Cramér's V"],
     ["All bookings (main test)", "119,390", "41.7%", "27.8%", "2,224.9", "< .001", "0.137"],
@@ -134,8 +134,8 @@ P("Out of every ten bookings at the Lisbon city hotel, about four were cancelled
   "hotels really had the same cancellation rate? With almost 120,000 bookings, the answer is clearly no. The gap is "
   "real. It also shows up in every month of the year, not just in one busy season.")
 P("There are two things to keep in mind before acting on this. First, \"real\" does not mean \"large\". Some booking "
-  "records appear several times, and one special type of non-refundable booking behaves very oddly. When these are "
-  "set aside, the gap gets smaller: about 30% against 24%, instead of 42% against 28%.")
+  "records appear several times, and one special type of non-refundable booking behaves very oddly. When either of "
+  "these is set aside, the gap gets smaller: about 30% against 24%, instead of 42% against 28%.")
 P("Second, this analysis shows <i>that</i> the hotels differ. It does not show <i>why</i>. City-hotel guests tend to "
   "book further ahead, and bookings made far ahead are cancelled much more often at both hotels. So the type of "
   "guest may matter more than the hotel itself. For a hotel manager, the practical lesson is this: expect more "
@@ -152,7 +152,7 @@ P("Duplicate rows and independence", "h2")
 P("Everything that could identify a booking was removed for privacy (Antonio et al., 2019). As a result, the data "
   "has no booking ID, and 26.8% of rows are exact copies of another row. Some of these are probably separate rooms "
   "in one group booking. Rooms in a group booking are usually cancelled together. The chi-square test assumes that "
-  "observations are independent (SciPy Developers, n.d.). Group bookings break that assumption. They make the main "
+  "observations are independent (McHugh, 2013). Group bookings break that assumption. They make the main "
   "test look like stronger evidence than it really is, and they inflate the effect size, as the sensitivity check "
   "shows.")
 P("Confounding and interpretation bias", "h2")
@@ -188,6 +188,8 @@ for r in [
     "Lusa, L., Proust-Lima, C., Schmidt, C. O., Lee, K. J., le Cessie, S., Baillie, M., Lawrence, F., &amp; "
     "Huebner, M. (2024). Initial data analysis for longitudinal studies to build a solid foundation for reproducible "
     "analysis. <i>PLOS ONE, 19</i>(5), Article e0295726. https://doi.org/10.1371/journal.pone.0295726",
+    "McHugh, M. L. (2013). The chi-square test of independence. <i>Biochemia Medica, 23</i>(2), 143–149. "
+    "https://doi.org/10.11613/BM.2013.018",
     "SciPy Developers. (n.d.). <i>scipy.stats.chi2_contingency</i> (Version 1.18) [Computer software documentation]. "
     "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.chi2_contingency.html",
     "Sullivan, G. M., &amp; Feinn, R. (2012). Using effect size—or why the P value is not enough. <i>Journal of "
