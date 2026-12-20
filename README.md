@@ -17,9 +17,9 @@ Project 2 of the AI Mastery Capstone (Data and Statistical Reasoning). The proje
 ## How to run
 
 ```bash
-python3 -m venv .venv
+python3.15 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/jupyter notebook analysis.ipynb
 ```
 
-Then choose **Kernel → Restart & Run All**. Built and tested with Python 3.15.
+Then choose **Kernel → Restart Kernel and Run All Cells**. Built and tested with Python 3.15, which the pinned package versions need.
