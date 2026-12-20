@@ -77,12 +77,14 @@ figure("fig2_numeric_distributions.png", 2, "Distributions of Lead Time and Pric
 P("Figure 2 shows the shape of the two main numeric variables. Lead time has a median of 69 days, but a mean of 104 "
   "days. The mean is higher because a few bookings are made very far ahead, up to 737 days (skewness 1.35). Price "
   "per night has a median of 94.6. It also has one extreme value of 5,400 (skewness 10.5). In both panels the mean "
-  "sits to the right of the median, which is what a long right tail does.")
+  "sits to the right of the median, which is what a long right tail does. The price panel shows prices from 0 to 400 "
+  "per night. That range covers 119,381 of the 119,390 bookings, so only nine are left out of the plot, including the "
+  "extreme value. The median and mean lines still use all bookings.")
 P("The two hotels also differ in ways that matter later. The city hotel is more expensive (median 99.9 vs. 75.0) "
   "and its guests book further ahead (median 74 vs. 57 days). Screening found two surprises. First, 26.8% of rows "
   "are exact copies of another row. Second, 99.4% of <i>Non Refund</i> bookings were cancelled, compared with 28.4% "
   "of <i>No Deposit</i> bookings. Non Refund bookings make up 16.2% of city-hotel bookings, but only 4.3% at the "
-  "resort.")
+  "resort. In the same way, 95.4% of resort bookings needed no deposit, against 83.8% at the city hotel.")
 
 P("Visual models", "h2")
 figure("fig3_cancellation_rate_by_hotel.png", 3, "Share of Bookings Cancelled, by Hotel (95% Confidence Intervals)", 4.2)
@@ -93,10 +95,14 @@ P("Figure 4 shows that at both hotels, cancelled bookings were made much further
   "115 days at the city hotel and 109 days at the resort. For kept bookings it was 50 and 38 days.")
 figure("fig5_cancellation_rate_by_month.png", 5, "Share of Bookings Cancelled, by Arrival Month and Hotel", 5.6)
 P("Figure 5 shows the city hotel's cancellation rate above the resort's in all 12 arrival months. The resort's rate "
-  "goes up in summer and down in winter, but it never catches up.")
+  "goes up in summer and down in winter, but it never catches up. The city hotel's rate stays between about 37% and "
+  "46% all year. The resort's rate is highest from June to September (31% to 33%) and lowest in January and November "
+  "(under 19%). So the gap is widest in January, 39.7% against 14.8%, and narrowest in August, 40.1% against 33.4%.")
 figure("fig6_adr_by_hotel_status.png", 6, "Price per Night by Hotel and Booking Status", 4.8)
 P("Figure 6 shows that price does not explain much. At the city hotel, cancelled and kept bookings have almost the "
-  "same median price. At the resort, cancelled bookings were somewhat more expensive (median 84 vs. 72).")
+  "same median price: 99.75 for cancelled and 99.9 for kept bookings. At the resort, cancelled bookings were somewhat "
+  "more expensive (median 84 vs. 72). The single price of 5,400 is left out of this plot only, so that the boxes stay "
+  "readable.")
 P("Of these four figures, Figure 3 answers the question most directly. Figure 5 supports it best, because it shows "
   "that the gap is not a seasonal effect. Figures 4 and 6 add context: lead time is much more clearly linked to "
   "cancelling than price is.")
